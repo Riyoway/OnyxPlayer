@@ -1,0 +1,302 @@
+/* Action Buttons */
+.action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s var(--fluid-easing);
+    cursor: pointer;
+    padding: 0;
+    will-change: transform, color;
+}
+.action-btn:hover {
+    color: #fff;
+    transform: scale(1.15);
+}
+.action-btn:active {
+    transform: scale(0.92);
+    transition-duration: 0.1s;
+}
+.action-btn svg { pointer-events: none; }
+
+/* Settings */
+.settings-content { display: flex; flex-direction: column; gap: 14px; padding: 12px 16px; }
+.setting-item { display: flex; flex-direction: column; gap: 8px; }
+.setting-item.row { flex-direction: row; justify-content: space-between; align-items: center; }
+.setting-item label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Checkbox Toggle */
+.custom-checkbox { width: 40px; height: 22px; background: rgba(255,255,255,0.1); border-radius: 11px; position: relative; cursor: pointer; transition: all 0.4s var(--fluid-easing); }
+.custom-checkbox::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: #fff; border-radius: 50%; transition: all 0.4s var(--fluid-easing); }
+.custom-checkbox.checked { background: var(--success); }
+.custom-checkbox.checked::after { left: 20px; }
+
+/* Dropdown styling */
+.dropdown-style { position: relative; width: 100%; }
+.dropdown-selected {
+    background: rgba(255,255,255,0.05); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: #fff; font-size: 13px;
+}
+.dropdown-arrow { width: 16px; height: 16px; fill: var(--text-muted); transition: 0.3s; }
+.dropdown-style.open .dropdown-arrow { transform: rotate(180deg); }
+.dropdown-options {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(24, 26, 31, 0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glow); border-radius: 8px; margin-top: 4px;
+    display: none; z-index: 20; max-height: 150px;
+    overflow-y: auto;
+}
+.dropdown-options::-webkit-scrollbar { width: 3px; }
+.dropdown-options::-webkit-scrollbar-track { background: transparent; }
+.dropdown-options::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.dropdown-style.open .dropdown-options { display: block; }
+.option {
+    padding: 9px 14px; cursor: pointer; color: var(--text-muted); font-size: 13px;
+    transition: all 0.2s var(--fluid-easing); border-radius: 4px; margin: 2px 4px;
+}
+.option:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.option.active { color: #fff; font-weight: 600; background: rgba(255,255,255,0.06); }
+.filter-option.active { position: relative; padding-right: 30px; }
+.filter-option.active::after {
+    content: '✓'; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 11px; color: var(--success); font-weight: 700;
+}
+
+/* Inline Save Field */
+.save-field {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 14px;
+    overflow: hidden;
+}
+.save-field.open {
+    display: flex;
+    animation: saveFadeIn 0.2s var(--fluid-easing);
+}
+.save-field-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.save-field input {
+    flex: 1;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 7px 12px;
+    color: #fff;
+    font-size: 12px;
+    outline: none;
+    transition: all 0.25s var(--fluid-easing);
+}
+.save-field input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+.save-field-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s var(--fluid-easing);
+    padding: 0;
+    flex-shrink: 0;
+}
+.save-field-btn.confirm {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-muted);
+}
+.save-field-btn.confirm:hover {
+    background: rgba(80, 200, 120, 0.2);
+    color: #50c878;
+}
+.save-field-btn.cancel {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+}
+.save-field-btn.cancel:hover {
+    background: rgba(255, 80, 80, 0.15);
+    color: #ff6060;
+}
+.save-overwrite-hint {
+    display: none;
+    font-size: 10px;
+    color: #e0943a;
+    padding: 0 2px;
+    letter-spacing: 0.2px;
+    opacity: 0.85;
+}
+.save-overwrite-hint.visible {
+    display: block;
+}
+@keyframes saveFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Queue Actions */
+.queue-actions { display: flex; align-items: center; gap: 2px; }
+.queue-actions .action-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    transition: all 0.3s var(--fluid-easing);
+}
+.queue-actions .action-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transform: scale(1.1);
+}
+.queue-actions .action-btn svg {
+    width: 15px;
+    height: 15px;
+}
+#queue-chevron {
+    background: transparent;
+    border: none;
+}
+#queue-chevron:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+/* Search Loading Indicator */
+.search-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+.search-spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: spinRotate 0.7s linear infinite;
+}
+@keyframes spinRotate {
+    to { transform: rotate(360deg); }
+}
+.search-loading-text {
+    opacity: 0.6;
+    letter-spacing: 0.3px;
+}
+
+/* Volume control */
+.volume-control { display: flex; align-items: center; gap: 10px; }
+.vol-icon { width: 16px; height: 16px; fill: var(--text-muted); }
+input[type="range"] {
+    flex: 1; -webkit-appearance: none; appearance: none; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; outline: none; border: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 12px; height: 12px; background: #fff; border-radius: 50%; cursor: pointer; border: none;
+}
+
+/* Shortcut Capture */
+.shortcut-capture {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: all 0.3s var(--fluid-easing);
+    min-height: 40px;
+}
+.shortcut-capture:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.07);
+}
+.shortcut-capture.recording {
+    border-color: var(--acc-color);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
+}
+#shortcut-display {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    letter-spacing: 0.3px;
+}
+.shortcut-capture.recording #shortcut-display {
+    color: var(--acc-color);
+}
+.shortcut-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+.shortcut-capture.recording .shortcut-hint {
+    opacity: 1;
+    color: var(--acc-color);
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    display: none; align-items: center; justify-content: center; z-index: 1000;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    animation: fadeIn 0.2s ease-out;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+    background: rgba(25, 25, 25, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px; padding: 24px; min-width: 320px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    transform: scale(0.95);
+    animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes modalPop { to { transform: scale(1); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-header { font-weight: 700; font-size: 18px; margin-bottom: 16px; color: #fff; text-align: center; }
+.modal-body { margin-bottom: 24px; font-size: 14px; color: var(--text-muted); text-align: center; line-height: 1.5; }
+.modal-body input {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #fff;
+    width: 100%;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+.modal-body input:focus {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.3);
+}
+
+.modal-footer { display: flex; gap: 12px; justify-content: center; }
+.modal-footer button {
+    padding: 10px 24px; border-radius: 12px; font-weight: 600; border: none;
+    cursor: pointer; transition: 0.2s; font-size: 14px; flex: 1;
+}
+#modal-ok-btn { background: #fff; color: #000; }
+#modal-ok-btn:hover { background: #eee; transform: translateY(-1px); }
+#modal-cancel-btn { background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+#modal-cancel-btn:hover { background: rgba(255,255,255,0.1); }

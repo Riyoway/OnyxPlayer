@@ -1,0 +1,288 @@
+/* =============================================
+   Vertical Layout Mode
+   ============================================= */
+
+/* --- Hidden by default (horizontal mode) --- */
+.v-search-box { display: none; }
+.v-header-label { display: none; }
+#queue-chevron { display: none; }
+
+/* --- Container --- */
+body.vertical-layout #app-container {
+    width: 340px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* --- Main Pill (compact, auto height) --- */
+body.vertical-layout .onyx-bar {
+    width: 330px;
+    height: auto;
+    border-radius: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+body.vertical-layout .onyx-contents {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 8px 14px 10px;
+    gap: 8px;
+    align-items: stretch;
+}
+
+/* --- Header row --- */
+body.vertical-layout .onyx-right {
+    order: 1;
+    flex: none;
+    justify-content: flex-end;
+    gap: 4px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-glow);
+}
+body.vertical-layout .v-header-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-right: auto;
+}
+body.vertical-layout #search-toggle,
+body.vertical-layout #queue-header {
+    display: none;
+}
+body.vertical-layout .onyx-right > div[style] {
+    display: none;
+}
+
+/* --- Inline search bar (vertical only) --- */
+body.vertical-layout .v-search-box {
+    display: flex;
+    order: 2;
+    gap: 8px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 6px 2px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s var(--fluid-easing);
+}
+body.vertical-layout .v-search-box:focus-within {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+body.vertical-layout .v-search-box input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 8px 0;
+    font-size: 13px;
+    outline: none;
+    flex: 1;
+    min-width: 0;
+}
+body.vertical-layout .v-search-box button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--text-muted);
+    transition: all 0.4s var(--fluid-easing);
+    flex-shrink: 0;
+}
+body.vertical-layout .v-search-box button:hover {
+    color: var(--acc-color);
+    transform: scale(1.25) rotate(90deg);
+}
+
+/* --- Track info: horizontal with small thumbnail --- */
+body.vertical-layout .onyx-left {
+    order: 3;
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 4px;
+}
+body.vertical-layout .thumb-container {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+body.vertical-layout .details {
+    max-width: none;
+    flex: 1;
+    overflow: hidden;
+    text-align: left;
+    align-items: flex-start;
+}
+body.vertical-layout #track-title {
+    font-size: 14px;
+    font-weight: 600;
+    max-width: 220px;
+}
+body.vertical-layout #track-artist {
+    font-size: 11px;
+}
+
+/* --- Time row with inline progress bar ---
+   JS moves #progress-container into .time-info in vertical mode.
+   Layout: [current-time] [progress flex:1] [total-time] */
+body.vertical-layout .onyx-center {
+    order: 4;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+}
+body.vertical-layout .time-info {
+    font-size: 12px;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+}
+body.vertical-layout .time-divider {
+    display: none;
+}
+body.vertical-layout .time-info #progress-container {
+    flex: 1;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    height: 4px;
+    border-radius: 2px;
+    margin: 0;
+    order: 0;
+    overflow: visible;
+}
+body.vertical-layout .time-info #progress {
+    height: 4px;
+    border-radius: 2px;
+    bottom: auto;
+    top: 0;
+}
+body.vertical-layout .time-info #progress::after {
+    bottom: 4px;
+    height: 6px;
+}
+
+/* --- Controls --- */
+body.vertical-layout .main-buttons {
+    gap: 14px;
+}
+body.vertical-layout .control-btn svg {
+    width: 24px;
+    height: 24px;
+}
+body.vertical-layout .control-btn.main svg {
+    width: 40px;
+    height: 40px;
+}
+
+/* --- Fallback: hide progress-container at bar level if JS moved it --- */
+body.vertical-layout .onyx-bar > #progress-container {
+    display: none;
+}
+
+/* =========================================
+   Panels
+   ========================================= */
+body.vertical-layout #panels-container {
+    position: relative;
+    width: 330px;
+    margin: -1px auto 0;
+}
+
+/* --- Vertical: all panels slide in from the right (translateX) --- */
+body.vertical-layout .onyx-panel {
+    transform: translateX(30px) scale(0.98);
+}
+body.vertical-layout .onyx-panel.open {
+    transform: translateX(0) scale(1);
+}
+
+/* --- Queue: connected to onyx-bar (no gap, shared border) --- */
+body.vertical-layout .onyx-bar {
+    border-radius: 20px 20px 20px 20px;
+}
+body.vertical-layout.queue-visible .onyx-bar {
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+}
+body.vertical-layout #queue-section {
+    position: relative !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    height: auto;
+    border-radius: 0 0 20px 20px;
+    border-top: 1px solid var(--border-glow);
+    background: var(--bg-color);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border-left: 1px solid var(--border-glow);
+    border-right: 1px solid var(--border-glow);
+    border-bottom: none;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+}
+body.vertical-layout #queue-section .panel-header {
+    border-bottom: none;
+}
+body.vertical-layout #queue-section .close-view {
+    display: none;
+}
+body.vertical-layout #queue-chevron {
+    display: flex;
+    transition: transform 0.3s var(--fluid-easing);
+}
+body.vertical-layout #queue-section .save-field {
+    padding: 6px 10px;
+}
+body.vertical-layout #queue-section #queue-list {
+    display: none;
+    overflow-y: auto;
+}
+body.vertical-layout.queue-expanded #queue-section #queue-list {
+    display: block;
+    flex: 1;
+    min-height: 100px;
+    max-height: 280px;
+}
+body.vertical-layout.queue-expanded #queue-chevron svg {
+    transform: rotate(180deg);
+}
+
+/* --- Right-side panels: search results, settings, playlists --- */
+body.vertical-layout #results-view,
+body.vertical-layout #settings-view,
+body.vertical-layout #playlists-view {
+    position: fixed;
+    top: 5px;
+    left: 340px;
+    width: 350px;
+    height: 640px;
+    border-radius: 20px;
+    z-index: 60;
+    transform: translateX(-30px) scale(0.98);
+    transition: all 0.4s var(--fluid-easing), visibility 0s 0.4s;
+}
+body.vertical-layout #results-view.open,
+body.vertical-layout #settings-view.open,
+body.vertical-layout #playlists-view.open {
+    transform: translateX(0) scale(1);
+    transition: all 0.4s var(--fluid-easing), visibility 0s 0s;
+}
+body.vertical-layout #results-view .search-box {
+    display: none;
+}
